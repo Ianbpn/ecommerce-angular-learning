@@ -12,19 +12,20 @@ export class BookComponent implements OnInit {
 
   @Input() book:Book ={} as Book;
 
-  isInCart:boolean=false;
-
   constructor(private cartService:CartService) { }
 
   ngOnInit(): void {
   }
 
+  // Se le pregunta al servicio, que no se pierde al cambiar de página
+  get isInCart(){
+    return this.cartService.has(this.book);
+  }
+
   addToCart(){
-    this.isInCart=true;
     this.cartService.add(this.book);
   }
   removeFromCart(){
-    this.isInCart=false;
     this.cartService.remove(this.book);
   }
 }

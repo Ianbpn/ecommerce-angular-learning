@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { LoginForm } from 'src/app/Types/Auth';
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 
@@ -16,7 +17,7 @@ export class LoginComponent implements OnInit {
 
   isLoading: boolean = false;
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
   }
@@ -25,15 +26,10 @@ export class LoginComponent implements OnInit {
     this.isLoading = true;
     const auth = getAuth();
     signInWithEmailAndPassword(auth, this.form.email, this.form.password)
-      .then((userCredential) => {
-        // Signed in 
-        alert('Logged in');
-        const user = userCredential.user;
-        // ...
+      .then(() => {
+        this.router.navigate(['/']);
       })
-      .catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
+      .catch(() => {
         alert('Credentials does not match our records')
       })
       .finally(()=> (this.isLoading = false));

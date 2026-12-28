@@ -11,12 +11,14 @@ export class CartService {
   constructor() { }
 
   add(book:Book){
-    console.log(book);
     this.cart.push(book);
   }
 
   get(){
     return this.cart;
+  }
+  has(book:Book){
+    return this.cart.includes(book);
   }
   remove(book:Book){
     this.cart = this.cart.filter(b=> b != book)
