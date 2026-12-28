@@ -14,7 +14,7 @@ Tienda de libros hecha con **Angular 14**, **Tailwind CSS** y **Firebase Authent
 
 - **Catálogo:** muestra cada libro con su tapa, autor y precio.
 - **Carrito:** permite agregar y quitar libros desde el catálogo, y ver los elegidos en `/cart`.
-- **Registro y login:** con email y contraseña, usando Firebase Authentication. Los formularios validan los campos obligatorios antes de enviar.
+- **Registro y login:** con email y contraseña, usando Firebase Authentication. Los formularios validan los campos obligatorios y muestran los errores. Al entrar, el menú muestra el email y un botón para cerrar sesión.
 
 ## Cómo está organizado
 
@@ -44,13 +44,19 @@ Abrí `http://localhost:4200`.
 
 Para usar tu propio proyecto de Firebase, reemplazá los datos de `src/app/auth/firebase.config.ts` y habilitá el acceso con email y contraseña en la consola de Firebase.
 
+## Pruebas
+
+Las pruebas usan Jasmine y Karma, y necesitan Chrome:
+
+```bash
+npm test
+```
+
 ## Estado y limitaciones
 
 - Los libros están cargados en el código (`books.service.ts`), sin backend.
 - El carrito vive en memoria: se vacía al recargar la página, y todavía no muestra precios ni total.
-- Al volver del carrito al catálogo, los botones no recuerdan qué libros ya estaban agregados.
-- Iniciar sesión todavía no cambia la navegación ni protege rutas, y no hay botón para cerrar sesión.
-- El registro todavía no muestra mensajes de éxito ni de error.
+- Todas las páginas se pueden ver sin iniciar sesión: todavía no hay rutas protegidas.
 
 ## Autor
 

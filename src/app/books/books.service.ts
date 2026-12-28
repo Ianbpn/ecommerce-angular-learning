@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
+import { Book } from 'src/app/Types/Book';
 
 @Injectable()
 export class BooksService {
 
-  constructor() { }
-
-  getBooks(){
-    return[
+  // La lista se crea una sola vez, para que el carrito reconozca cada libro
+  private books: Book[] = [
       {
         name: 'clean code',
         author:'robert c martin',
@@ -26,5 +25,10 @@ export class BooksService {
         amount:900
     }
   ];
+
+  constructor() { }
+
+  getBooks(){
+    return this.books;
   }
 }

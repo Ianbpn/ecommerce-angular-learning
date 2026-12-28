@@ -35,6 +35,12 @@
             <div *ngIf="confirmPassword.invalid && (confirmPassword.dirty||confirmPassword.touched)" class="p-2 bg-red-300 text-red-800 rounded">
                 Confirm Password field must be valid
             </div>
+            <div *ngIf="!passwordMatched" class="p-2 bg-red-300 text-red-800 rounded">
+                Passwords do not match
+            </div>
+            <div *ngIf="errorMessage" class="p-2 bg-red-300 text-red-800 rounded">
+                {{errorMessage}}
+            </div>
         <div class="my-5 w-full">
             <button type="submit" 
             [disabled]="myForm.form.invalid" 
@@ -46,4 +52,4 @@
             </button>
         </div>
     </form>
-</div>>
+</div>
